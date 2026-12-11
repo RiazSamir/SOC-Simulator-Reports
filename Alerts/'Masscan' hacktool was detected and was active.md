@@ -39,9 +39,9 @@ Shortly after, a trojanised WinRAR installer (Winrar.5.31.x86_YasDL.com.exe) app
 
 The newly installed WinRAR was then used to extract an archive named `mas speed.rar`, and at 12:11 [UTC] Masscan was run against port 3389 at 10,000 packets per second to find other hosts with RDP open. Defender detected Neshta at 12:14 [UTC] and raised the Masscan alert at 12:23 [UTC].
 
-Threat hunting showed that 94[.]26[.]68[.]54 also carried out password spraying against the domain controller mts-dc.mts.local (58 failed logons on 2026-12-10) and mts-pc-2.mts.local (34 failed logons in September). No successful logons from this IP were seen on either device. However, Masscan (Massscan_GUI.exe and masscan.exe) was also found on mts-dc.mts.local on Oct 4. A network scanning tool on a domain controller is not normal activity, so the DC may also be compromised. No Neshta, Synaptics or registry handler artefacts were found on any other device.
+Threat hunting showed that 94[.]26[.]68[.]54 also carried out password spraying against the domain controller mts-dc.mts.local (58 failed logons on 2026-12-10) and mts-pc-2.mts.local (34 failed logons in September). No successful logons from this IP were seen on either device. However, Masscan (Massscan_GUI.exe and masscan.exe) was also found on mts-dc.mts.local on 2026-10-04, two months before this incident. A network scanning tool on a domain controller is not normal activity, so the DC may also be compromised. No Neshta, Synaptics or registry handler artefacts were found on any other device.
 
-> **ESCALATION:** This incident must be escalated to Tier 2 / Incident Response. The activity is not limited to MTS-ContractorPC1. The domain controller (mts-dc.mts.local) has been targeted by the same malicious IP and has Masscan present. A compromised DC puts every domain account and device at risk, so this needs urgent review beyond Tier 1.
+> **ESCALATION:** This incident must be escalated to Tier 2 / Incident Response. The activity is not limited to MTS-ContractorPC1. The domain controller (mts-dc.mts.local) has been targeted by the same malicious IP and has had Masscan present since 2026-10-04, two months before MTS-ContractorPC1 was compromised, so the DC may have been compromised first. A compromised DC puts every domain account and device at risk, so this needs urgent review beyond Tier 1.
 
 The evidence points to an external actor using valid administrator credentials over RDP to install malware and scan for further RDP targets. How the credentials were obtained is unknown. The alerts are still in a Detected/New state rather than Remediated, so this should be treated as ongoing until the host is isolated, the IPs are blocked and the administrator account is reset.
 
@@ -57,7 +57,7 @@ The evidence points to an external actor using valid administrator credentials o
 
 2026-12-04 12:23 [UTC] An alert was generated for "'Masscan' hacktool was detected and was active".
 
-2026-12-04 11:56 [UTC] DeviceLogonEvents shows successful logons to MTS-ContractorPC1 as `administrator` from three external IPs: 94[.]26[.]68[.]54 (02:27), 68[.]164[.]4[.]215 (04:47) and 87[.]192[.]224[.]230 (11:05 and 11:56). This was followed by a RemoteInteractive (RDP) logon at 11:56:19 [UTC] (Figure 1).
+2026-12-04 02:27 to 11:56 [UTC] DeviceLogonEvents shows successful logons to MTS-ContractorPC1 as `administrator` from three external IPs: 94[.]26[.]68[.]54 (02:27), 68[.]164[.]4[.]215 (04:47) and 87[.]192[.]224[.]230 (11:05 and 11:56). This was followed by a RemoteInteractive (RDP) logon at 11:56:19 [UTC] (Figure 1).
 
 - AbuseIPDB has flagged 94[.]26[.]68[.]54 as 100% malicious as of 2026-12-10 21:02 [UTC], associated with brute force and port scanning (Figure 2).
 - 68[.]164[.]4[.]215 has an AbuseIPDB confidence score of 57% for the same reasons (port scanning and brute forcing) as of 2026-12-10 21:08 [UTC] (Figure 3).
@@ -92,11 +92,12 @@ All timestamps are UTC.
 | Timestamp [UTC] | Event |
 |---|---|
 | 2026-09-17 22:15 | mts-pc-2.mts.local: 34 failed logons from 94[.]26[.]68[.]54 |
+| 2026-10-04 01:07 to 01:10 | mts-dc.mts.local: Massscan_GUI.exe and masscan.exe observed (Figure 16) |
 | 2026-12-04 02:27 | First successful network logon as `administrator` from external IP 94[.]26[.]68[.]54 |
 | 2026-12-04 04:47 | Successful logon as `administrator` from 68[.]164[.]4[.]215 |
 | 2026-12-04 11:05 | Successful logon as `administrator` from 87[.]192[.]224[.]230 |
 | 2026-12-04 11:56 | RemoteInteractive (RDP) logon as `administrator` |
-| 2026-12-04 12:07 | Trojanised installer run, Neshta and Synaptics.exe dropped, `mas speed.rar` opened, Masscan GUI launched |
+| 2026-12-04 12:07 | Trojanised installer run, Neshta and Synaptics.exe dropped, `mas speed.rar` opened |
 | 2026-12-04 12:11 | masscan.exe run against port 3389 at 10,000 packets/sec |
 | 2026-12-04 12:14 | Defender detects Neshta in WinRAR.exe |
 | 2026-12-04 12:23 | "'Masscan' hacktool was detected and was active" alert generated |
@@ -126,8 +127,8 @@ All timestamps are UTC.
 |---|---|---|
 | Credential Access | T1110.003 - Password Spraying | Failed logons against mts-dc and mts-pc-2 for several common account names |
 | Initial Access / Persistence | T1078 - Valid Accounts | Successful `administrator` logons from external IPs |
-| Lateral Movement | T1021.001 - Remote Desktop Protocol | RemoteInteractive logon at 11:56 [UTC] |
-| Execution | T1204.002 - User Execution: Malicious File | Trojanised WinRAR installer run from the Desktop |
+| Initial Access | T1133 - External Remote Services | Logons over RDP from external internet IPs, including the RemoteInteractive logon at 11:56 [UTC] |
+| Execution | T1204.002 - User Execution: Malicious File | Trojanised WinRAR installer run from the Desktop by the attacker through their RDP session |
 | Persistence | T1546.001 - Change Default File Association | `exefile\shell\open\command` set to C:\Windows\svchost.com |
 | Defense Evasion | T1036.005 - Masquerading: Match Legitimate Name or Location | svchost.com placed in C:\Windows\ to mimic svchost.exe |
 | Command and Control | T1071.001 - Application Layer Protocol: Web Protocols | Synaptics.exe connecting to freedns[.]afraid[.]org over port 80 |
@@ -228,14 +229,14 @@ All timestamps are UTC.
 <p align="center">
  <img width="2577" height="397" alt="image" src="https://github.com/user-attachments/assets/fa3aa5ea-ecb7-4c23-932b-26984e1f0af5" />
 </p>
-<p align="center"><b>Figure 10: VirusTotal results linking the `._cache_` file to Neshta</b></p>
+<p align="center"><b>Figure 10: VirusTotal results linking the <code>._cache_</code> file to Neshta</b></p>
 
 
 
 <p align="center">
  <img width="1722" height="494" alt="image" src="https://github.com/user-attachments/assets/6905b435-daed-43a4-8ed5-0d60ffd4f36b" />
 </p>
-<p align="center"><b>Figure 11: `._cache_` copy written to Temp and Synaptics.exe created in C:\ProgramData\Synaptics</b></p>
+<p align="center"><b>Figure 11: <code>._cache_</code> copy written to Temp and Synaptics.exe created in C:\ProgramData\Synaptics</b></p>
 
 
 
