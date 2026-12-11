@@ -170,62 +170,101 @@ All timestamps are UTC.
 </p>
 <p align="center"><b>Figure 1: DeviceLogonEvents showing successful administrator logons to MTS-ContractorPC1 from external IPs</b></p>
 
-### Figure 2: AbuseIPDB report for 94[.]26[.]68[.]54
+<p align="center">
+  <img width="2326" height="905" alt="image" src="https://github.com/user-attachments/assets/79a3f9db-fad1-45d3-ac9c-fad4b201043f" />
+</p>
+<p align="center"><b>Figure 2: AbuseIPDB report for 94[.]26[.]68[.]54</b></p>
 
-<!-- Add Figure 2 screenshot here -->
 
-### Figure 3: AbuseIPDB report for 68[.]164[.]4[.]215
 
-<!-- Add Figure 3 screenshot here -->
+<p align="center">
+ <img width="2351" height="954" alt="image" src="https://github.com/user-attachments/assets/80832a8c-74a0-4d17-b4a3-7151765206d0" />
+</p>
+<p align="center"><b>Figure 3: AbuseIPDB report for 68[.]164[.]4[.]215</b></p>
 
-### Figure 4: AbuseIPDB report for 87[.]192[.]224[.]230
 
-<!-- Add Figure 4 screenshot here -->
 
-### Figure 5: Threat hunt for the three source IPs across all onboarded devices
+<p align="center">
+ <img width="2305" height="1020" alt="image" src="https://github.com/user-attachments/assets/e5d12ce3-7c8a-4f39-a410-2ef305bb0be2" />
+</p>
+<p align="center"><b>Figure 4: AbuseIPDB report for 87[.]192[.]224[.]230</b></p>
 
-<!-- Add Figure 5 screenshot here -->
 
-### Figure 6: explorer.exe creating Winrar.5.31.x86_YasDL.com.exe on the Desktop
 
-<!-- Add Figure 6 screenshot here -->
+<p align="center">
+ <img width="1255" height="570" alt="image" src="https://github.com/user-attachments/assets/d2950ae6-faaf-43cc-b00b-5ea88444bd88" />
+</p>
+<p align="center"><b>Figure 5: Threat hunt for the three source IPs across all onboarded devices</b></p>
 
-### Figure 7: Installer executed by the administrator account on MTS-ContractorPC1
 
-<!-- Add Figure 7 screenshot here -->
+<p align="center">
+ <img width="1921" height="668" alt="image" src="https://github.com/user-attachments/assets/fc17be59-fe2b-46a5-85f9-ad449cb2da5b" />
+</p>
+<p align="center"><b>Figure 6: explorer.exe creating Winrar.5.31.x86_YasDL.com.exe on the Desktop</b></p>
 
-### Figure 8: VirusTotal search returning no results for the installer hash
 
-<!-- Add Figure 8 screenshot here -->
 
-### Figure 9: ._cache_Winrar.5.31.x86_YasDL.com.exe dropped on the Desktop
+<p align="center">
+ <img width="664" height="220" alt="image" src="https://github.com/user-attachments/assets/9c50cc21-4d6e-426f-b517-b915d86e8bc1" />
+</p>
+<p align="center"><b>Figure 7: Installer executed by the administrator account on MTS-ContractorPC1</b></p>
 
-<!-- Add Figure 9 screenshot here -->
 
-### Figure 10: VirusTotal results linking the `._cache_` file to Neshta
 
-<!-- Add Figure 10 screenshot here -->
+<p align="center">
+ <img width="2024" height="551" alt="image" src="https://github.com/user-attachments/assets/cd984fcf-37ff-400a-ae20-e6bbe698b555" />
+</p>
+<p align="center"><b>Figure 8: VirusTotal search returning no results for the installer hash</b></p>
 
-### Figure 11: `._cache_` copy written to Temp and Synaptics.exe created in C:\ProgramData\Synaptics
 
-<!-- Add Figure 11 screenshot here -->
 
-### Figure 12: svchost.com launching WinRAR's Uninstall.exe /setup
+<p align="center">
+ <img width="699" height="222" alt="image" src="https://github.com/user-attachments/assets/d3e427a5-93ac-42bc-8911-71854d8577bf" />
+</p>
+<p align="center"><b>Figure 9: ._cache_Winrar.5.31.x86_YasDL.com.exe dropped on the Desktop</b></p>
 
-<!-- Add Figure 12 screenshot here -->
 
-### Figure 13: DeviceRegistryEvents showing the exefile open command hijack
 
-<!-- Add Figure 13 screenshot here -->
+<p align="center">
+ <img width="2577" height="397" alt="image" src="https://github.com/user-attachments/assets/fa3aa5ea-ecb7-4c23-932b-26984e1f0af5" />
+</p>
+<p align="center"><b>Figure 10: VirusTotal results linking the `._cache_` file to Neshta</b></p>
 
-### Figure 14: WinRAR.exe extracting mas speed.rar
 
-<!-- Add Figure 14 screenshot here -->
 
-### Figure 15: Defender process view of WinRAR.exe extracting mas speed.rar, initiated from a remote session (172[.]16[.]10[.]251)
+<p align="center">
+ <img width="1722" height="494" alt="image" src="https://github.com/user-attachments/assets/6905b435-daed-43a4-8ed5-0d60ffd4f36b" />
+</p>
+<p align="center"><b>Figure 11: `._cache_` copy written to Temp and Synaptics.exe created in C:\ProgramData\Synaptics</b></p>
 
-<!-- Add Figure 15 screenshot here -->
 
-### Figure 16: Threat hunt for Neshta, Synaptics and Masscan artefacts across onboarded devices (match on mts-dc.mts.local)
 
-<!-- Add Figure 16 screenshot here -->
+<p align="center">
+ <img width="779" height="244" alt="image" src="https://github.com/user-attachments/assets/8bf53e4b-eecb-4750-a5f4-559aa11884b6" />
+</p>
+<p align="center"><b>Figure 12: svchost.com launching WinRAR's Uninstall.exe /setup</b></p>
+
+
+<p align="center">
+ <img width="1349" height="840" alt="image" src="https://github.com/user-attachments/assets/5a3977c3-c2c7-4f48-9ad0-b4b40b367e7a" />
+</p>
+<p align="center"><b>Figure 13: DeviceRegistryEvents showing the exefile open command hijack</b></p>
+
+
+<p align="center">
+ <img width="712" height="223" alt="image" src="https://github.com/user-attachments/assets/8161249c-0e29-4d42-ac91-43ff27319e8c" />
+</p>
+<p align="center"><b>Figure 14: WinRAR.exe extracting mas speed.rar</b></p>
+
+
+<p align="center">
+ <img width="1740" height="567" alt="image" src="https://github.com/user-attachments/assets/731e656b-08f2-45e6-8a93-729b50df0f44" />
+</p>
+<p align="center"><b>Figure 15: Defender process view of WinRAR.exe extracting mas speed.rar, initiated from a remote session (172[.]16[.]10[.]251)</b></p>
+
+
+
+<p align="center">
+ <img width="1141" height="894" alt="image" src="https://github.com/user-attachments/assets/098635a8-fc34-4500-a204-15f5f175a8a8" />
+</p>
+<p align="center"><b>Figure 16: Threat hunt for Neshta, Synaptics and Masscan artefacts across onboarded devices (match on mts-dc.mts.local)</b></p>
